@@ -157,6 +157,10 @@ swift scripts/render-icon.swift macos/AppIcon.svg /tmp/AppIcon.iconset
 iconutil -c icns /tmp/AppIcon.iconset -o macos/AppIcon.icns
 ```
 
+## Licence
+
+MIT, see [LICENSE](LICENSE). `vendor/gpui-macros` keeps its own Apache-2.0 licence.
+
 ## Disclaimer
 
 This is an independent project. It is not affiliated with, endorsed by or sponsored by Xiaomi.
