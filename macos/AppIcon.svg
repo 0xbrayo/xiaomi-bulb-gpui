@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3170"/>
+      <stop offset="1" stop-color="#0d0f2e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="430" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffc857" stop-opacity="0.75"/>
+      <stop offset="0.55" stop-color="#ffb02e" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffb02e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="490" cy="400" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffbea"/>
+      <stop offset="0.45" stop-color="#ffd97a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9aa1ad"/>
+      <stop offset="0.45" stop-color="#eef0f3"/>
+      <stop offset="1" stop-color="#8a919d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- macOS icon grid: 824px rounded square centred on the 1024 canvas -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <circle cx="512" cy="430" r="330" fill="url(#glow)"/>
+
+  <!-- glass -->
+  <path d="M440 640 C440 588 340 545 340 430 A172 172 0 1 1 684 430 C684 545 584 588 584 640 Z"
+        fill="url(#glass)"/>
+  <!-- highlight -->
+  <ellipse cx="440" cy="370" rx="38" ry="70" fill="#ffffff" opacity="0.55"
+           transform="rotate(28 440 370)"/>
+  <!-- filament -->
+  <path d="M474 628 V520 L493 494 L512 520 L531 494 L550 520 V628"
+        fill="none" stroke="#b45309" stroke-width="14" stroke-linecap="round"
+        stroke-linejoin="round" opacity="0.85"/>
+
+  <!-- screw base -->
+  <rect x="436" y="646" width="152" height="30" rx="15" fill="url(#metal)"/>
+  <rect x="444" y="682" width="136" height="28" rx="14" fill="url(#metal)"/>
+  <rect x="452" y="716" width="120" height="28" rx="14" fill="url(#metal)"/>
+  <path d="M478 750 H546 Q546 778 512 778 Q478 778 478 750 Z" fill="#5b616c"/>
+</svg>
