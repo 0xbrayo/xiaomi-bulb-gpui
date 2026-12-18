@@ -625,8 +625,10 @@ impl LumenHome {
                 div()
                     .flex()
                     .justify_center()
-                    .pt_6()
-                    .pb_5()
+                    .flex_1()
+                    .min_h(px(120.))
+                    .pt_5()
+                    .pb_4()
                     .child(self.render_brightness(on, glow, cx)),
             )
             // mode switch
@@ -641,10 +643,9 @@ impl LumenHome {
                         Mode::Color => self.render_color_panel(cx),
                     }),
             )
-            .child(div().flex_1())
             // power
             .child(
-                div().flex().justify_center().pb_8().child(
+                div().flex().justify_center().pt_4().pb_6().child(
                     div()
                         .id("big-power")
                         .size(px(64.))
@@ -683,7 +684,8 @@ impl LumenHome {
             .id("brightness")
             .relative()
             .w(px(132.))
-            .h(px(290.))
+            .h_full()
+            .max_h(px(290.))
             .rounded(px(40.))
             .overflow_hidden()
             .bg(rgba(0x0000000f))
