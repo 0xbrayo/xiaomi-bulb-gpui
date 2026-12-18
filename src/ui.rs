@@ -137,6 +137,17 @@ impl LumenHome {
             _events: None,
         };
 
+        // Developer aid: open straight on a screen, e.g. LUMEN_SCREEN=detail.
+        match std::env::var("LUMEN_SCREEN").as_deref() {
+            Ok("detail") => this.screen = Screen::Detail,
+            Ok("colour") | Ok("color") => {
+                this.screen = Screen::Detail;
+                this.mode = Mode::Color;
+            }
+            Ok("me") => this.tab = Tab::Me,
+            _ => {}
+        }
+
         match bulb::load_config() {
             Ok(cfg) => {
                 this.name = cfg.name.clone().into();

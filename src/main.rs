@@ -8,7 +8,10 @@ use gpui_platform::application;
 
 fn main() {
     if std::env::args().any(|a| a == "--probe") {
-        return probe();
+        return probe(false);
+    }
+    if std::env::args().any(|a| a == "--probe-write") {
+        return probe(true);
     }
     application().with_assets(assets::Assets).run(|cx: &mut App| {
         let bounds = Bounds::centered(None, size(px(400.), px(800.)), cx);
@@ -30,8 +33,9 @@ fn main() {
     });
 }
 
-/// Read-only connectivity check: prints the bulb's state without changing it.
-fn probe() {
+/// Connectivity check: prints the bulb's state. With `write`, also writes the
+/// current brightness back unchanged to prove the bulb accepts commands.
+fn probe(write: bool) {
     let cfg = bulb::load_config().unwrap_or_else(|e| panic!("{e}"));
     let ip = match cfg.ip.as_deref().and_then(|s| s.parse().ok()) {
         Some(ip) => ip,
@@ -54,5 +58,13 @@ fn probe() {
             t.elapsed().as_millis()
         ),
         Err(e) => println!("{ip}: {e}"),
+    }
+    if write {
+        let Ok(s) = bulb::read_state(&mut client) else { return };
+        let params = serde_json::json!([{"did": "p", "siid": 2, "piid": 2, "value": s.brightness}]);
+        match client.call("set_properties", params) {
+            Ok(r) => println!("write brightness={}% (unchanged) -> {r}", s.brightness),
+            Err(e) => println!("write failed: {e}"),
+        }
     }
 }
